@@ -112,3 +112,4 @@ nums = [2, 3, 0, 1, 4]
 answer = play.jump(nums)
 
 print(f"\nMinimum number of jumps required : {answer}\n")
+
