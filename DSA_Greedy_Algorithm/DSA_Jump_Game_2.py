@@ -66,4 +66,49 @@ nums = [2, 3, 0, 1, 4]
 
 answer = play.jump(nums)
 
-print(f"\nminimum number of jumps to reach the end: {answer}\n")
+print(f"\nMinimum number of jumps to reach the end: {answer}\n")
+
+
+
+    
+    
+''' RECURSIVE APPROACH'''
+
+from typing import List
+from math import inf
+
+
+class JumpGame:
+    
+    def solution(self, index, jump_count, nums):
+        
+        if (index >= len(nums) - 1):
+            return jump_count
+        
+        min_jumps = inf
+        
+        for i in range(1, nums[index] + 1):
+            
+            min_jumps = min(min_jumps, self.solution(index + i, jump_count + 1, nums))
+        
+        return min_jumps
+    
+    
+    def jumps(self, nums):
+        
+        index = 0
+        jump_count = 0
+        
+        self.solution(index, jump_count, nums)
+           
+  
+
+# TEST RUN: 
+
+play = Game()
+
+nums = [2, 3, 0, 1, 4]
+
+answer = play.jump(nums)
+
+print(f"\nMinimum number of jumps required : {answer}\n")
