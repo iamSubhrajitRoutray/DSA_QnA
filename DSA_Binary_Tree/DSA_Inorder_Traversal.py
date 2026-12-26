@@ -58,5 +58,5 @@ result = []
 
 inorder(root, result)
 
-print("\nInorder Traversal of the Binary Tree: ", *result)
+print("\nInorder Traversal of the Binary Tree:", *result)
 
