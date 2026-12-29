@@ -9,14 +9,20 @@ Perfect for deleting or freeing nodes: you want to handle children before the pa
 
 class Node:
     
-    def __init__(self, val):
+    # def __init__(self, val):
+    #     self.val = val
+    #     self.left: Node | None = None
+    #     self.right: Node | None = None
+
+
+    def __init__(self, val = 0, left = None, right = None):
         self.val = val
-        self.left: Node | None = None
-        self.right: Node | None = None
+        self.left = left
+        self.right = right
 
 
     
-# Create binary tree
+# Create Binary Tree
 
 
 #       1
@@ -28,12 +34,19 @@ class Node:
 
 '''CREATING NODES'''
 
-root = Node(1)
-root.left = Node(2)
-root.right = Node(3)
-root.left.left = Node(4)
-root.left.right = Node(5)
-root.right.right = Node(6)
+# root = Node(1)
+# root.left = Node(2)
+# root.right = Node(3)
+# root.left.left = Node(4)
+# root.left.right = Node(5)
+# root.right.right = Node(6)
+
+root = Node(1,
+    Node(2,
+        Node(4), Node(5)),
+    Node(3,
+        Node(6)))
+
 
 
 '''POSTORDER TRAVERSAL'''
