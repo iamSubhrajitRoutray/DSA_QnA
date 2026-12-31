@@ -95,12 +95,6 @@ root = TreeNode(3,
     TreeNode(20, TreeNode(15),
     TreeNode(7)))
 
-#         3
-#        / \
-#       9   20
-#          /  \
-#         15   7
-
 
 sol = BianryTree()
 
