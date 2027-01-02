@@ -109,3 +109,49 @@ view = sol.right_view(root)
 print(f"\nRight View of Binary Tree: {view}\n")
             
         
+        
+
+'''OPTIMAL APPROACH'''
+
+# USING REVERSE POST-ORDER (ROOT -> RIGHT -> LEFT)
+
+class BinaryTree:
+    
+    def viewing(self, root: Optional[TreeNode], level: int, result: list[int]) -> list[int]:
+        
+        if root is None:
+            return result
+        
+        if len(result) == level:
+            result.append(root.data)
+        
+        if root.right:
+            self.viewing(root.right, level+1, result)
+            
+        if root.left:
+            self.viewing(root.left, level+1, result)
+
+        return result
+    
+    def right_side(self, root: Optional[TreeNode]) -> list[int]:
+        
+        result = []
+        
+        level = 0
+        
+        self.viewing(root, level, result)
+        
+        return result
+    
+    
+    
+# TEST RUN:
+
+sol = BinaryTree()
+
+root  = TreeNode(1, TreeNode(2, None, TreeNode(5)), TreeNode(3, None, TreeNode(4)))
+
+answer = sol.right_side(root)
+
+print(f"\nRight View of Binary Tree: {answer}\n")
+            
